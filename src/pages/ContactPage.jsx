@@ -42,19 +42,19 @@ export default function ContactPage() {
             {
               icon: Mail,
               title: 'Concierge Email',
-              detail: 'concierge@leorahosiery.com',
+              detail: 'concierge@leorahosiery.in',
               sub: 'Replies within 4–12 business hours',
             },
             {
               icon: Phone,
               title: 'Private Styling Line',
-              detail: '+1 (212) 555-0194',
-              sub: 'Mon – Fri · 9:00 AM – 6:00 PM EST',
+              detail: '+91 22 4890 1940',
+              sub: 'Mon – Sat · 10:00 AM – 7:00 PM IST',
             },
             {
               icon: MapPin,
-              title: 'Parisian Showroom',
-              detail: '24 Rue du Faubourg Saint-Honoré, 75008 Paris',
+              title: 'Mumbai Flagship Atelier',
+              detail: 'Kala Ghoda, Fort, Mumbai 400001',
               sub: 'By private appointment',
             },
             {
@@ -116,7 +116,7 @@ export default function ContactPage() {
                       type="text"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      placeholder="Camille Laurent"
+                      placeholder="Ananya Sharma"
                       className="h-11 w-full rounded-xl border border-[#D8C7B8] px-4 text-sm focus:border-[#6B1D2F] focus:outline-none"
                     />
                   </div>
@@ -129,7 +129,7 @@ export default function ContactPage() {
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      placeholder="camille@example.com"
+                      placeholder="ananya@example.in"
                       className="h-11 w-full rounded-xl border border-[#D8C7B8] px-4 text-sm focus:border-[#6B1D2F] focus:outline-none"
                     />
                   </div>

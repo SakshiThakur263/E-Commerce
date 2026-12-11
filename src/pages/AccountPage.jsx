@@ -3,17 +3,18 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { User, Package, Heart, LogOut, ShieldCheck, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { formatPrice } from '../utils/currency';
 
 export default function AccountPage() {
   const { user, login, logout, orders, wishlist } = useStore();
   const [mode, setMode] = useState('login');
-  const [email, setEmail] = useState('camille.laurent@ateliermail.fr');
-  const [name, setName] = useState('Camille Laurent');
+  const [email, setEmail] = useState('ananya.sharma@ateliermail.in');
+  const [name, setName] = useState('Ananya Sharma');
   const [password, setPassword] = useState('••••••••');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    login({ email, name: mode === 'register' ? name : 'Camille Laurent', role: 'customer' });
+    login({ email, name: mode === 'register' ? name : 'Ananya Sharma', role: 'customer' });
   };
 
   if (!user.isAuthenticated) {
@@ -185,7 +186,7 @@ export default function AccountPage() {
                 <span className="rounded-full bg-[#F5DADF]/70 px-3 py-1 text-xs font-semibold text-[#6B1D2F]">
                   {ord.status}
                 </span>
-                <span className="text-sm font-semibold">${ord.total.toFixed(2)}</span>
+                <span className="text-sm font-semibold">{formatPrice(ord.total)}</span>
               </div>
             </div>
           ))}

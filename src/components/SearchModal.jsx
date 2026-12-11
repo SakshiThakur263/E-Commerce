@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { formatPrice } from '../utils/currency';
 
 export default function SearchModal() {
   const { isSearchOpen, setIsSearchOpen, products } = useStore();
@@ -92,7 +93,7 @@ export default function SearchModal() {
                         <p className="text-sm font-medium text-[#161213] truncate">{p.name}</p>
                         <p className="text-xs text-[#5C5355]">{p.category}</p>
                         <p className="text-xs font-semibold text-[#6B1D2F] mt-0.5">
-                          ${p.price.toFixed(2)}
+                          {formatPrice(p.price)}
                         </p>
                       </div>
                     </Link>

@@ -10,6 +10,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { formatPrice } from '../utils/currency';
 
 export default function CheckoutPage() {
   const {
@@ -30,8 +31,8 @@ export default function CheckoutPage() {
     city: '',
     state: '',
     postalCode: '',
-    country: 'United States',
-    paymentMethod: 'Card',
+    country: 'India',
+    paymentMethod: 'UPI',
     cardNumber: '',
     expiry: '',
     cvc: '',
@@ -79,7 +80,7 @@ export default function CheckoutPage() {
           </div>
           <div className="flex justify-between border-t border-[#D8C7B8] pt-3 text-base font-semibold">
             <span>Total Paid</span>
-            <span className="text-[#6B1D2F]">${placedOrder.total.toFixed(2)}</span>
+            <span className="text-[#6B1D2F]">{formatPrice(placedOrder.total)}</span>
           </div>
         </div>
 
@@ -149,7 +150,7 @@ export default function CheckoutPage() {
                   type="text"
                   value={form.fullName}
                   onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                  placeholder="Camille Laurent"
+                  placeholder="Ananya Sharma"
                   className="h-11 w-full rounded-xl border border-[#D8C7B8] px-4 text-sm focus:border-[#6B1D2F] focus:outline-none"
                 />
               </div>
@@ -162,20 +163,20 @@ export default function CheckoutPage() {
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="camille@atelier.com"
+                  placeholder="ananya@ateliermail.in"
                   className="h-11 w-full rounded-xl border border-[#D8C7B8] px-4 text-sm focus:border-[#6B1D2F] focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
                 <label className="block text-xs font-medium text-[#5C5355] mb-1.5">
-                  Phone Number *
+                  Mobile Number *
                 </label>
                 <input
                   required
                   type="tel"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  placeholder="+1 (555) 234-5678"
+                  placeholder="+91 98201 54321"
                   className="h-11 w-full rounded-xl border border-[#D8C7B8] px-4 text-sm focus:border-[#6B1D2F] focus:outline-none"
                 />
               </div>
@@ -188,14 +189,14 @@ export default function CheckoutPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
                 <label className="block text-xs font-medium text-[#5C5355] mb-1.5">
-                  Street Address &amp; Suite *
+                  House / Flat No., Building &amp; Street *
                 </label>
                 <input
                   required
                   type="text"
                   value={form.address}
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
-                  placeholder="412 Mercer St, Apt 4B"
+                  placeholder="14 Pali Hill, Bandra West"
                   className="h-11 w-full rounded-xl border border-[#D8C7B8] px-4 text-sm focus:border-[#6B1D2F] focus:outline-none"
                 />
               </div>
@@ -206,20 +207,21 @@ export default function CheckoutPage() {
                   type="text"
                   value={form.city}
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  placeholder="New York"
+                  placeholder="Mumbai"
                   className="h-11 w-full rounded-xl border border-[#D8C7B8] px-4 text-sm focus:border-[#6B1D2F] focus:outline-none"
                 />
               </div>
               <div>
                 <label className="block text-xs font-medium text-[#5C5355] mb-1.5">
-                  Postal / ZIP Code *
+                  PIN Code *
                 </label>
                 <input
                   required
                   type="text"
+                  maxLength={6}
                   value={form.postalCode}
                   onChange={(e) => setForm({ ...form, postalCode: e.target.value })}
-                  placeholder="10013"
+                  placeholder="400050"
                   className="h-11 w-full rounded-xl border border-[#D8C7B8] px-4 text-sm focus:border-[#6B1D2F] focus:outline-none"
                 />
               </div>
@@ -237,9 +239,9 @@ export default function CheckoutPage() {
 
             <div className="grid grid-cols-3 gap-3">
               {[
-                { id: 'Card', label: 'Credit / Debit', icon: CreditCard },
-                { id: 'ApplePay', label: 'Express Wallet', icon: Wallet },
-                { id: 'COD', label: 'Pay on Delivery', icon: Sparkles },
+                { id: 'UPI', label: 'UPI / QR', icon: Wallet },
+                { id: 'Card', label: 'Card / RuPay', icon: CreditCard },
+                { id: 'COD', label: 'Cash on Delivery', icon: Sparkles },
               ].map((m) => (
                 <button
                   key={m.id}
@@ -319,7 +321,7 @@ export default function CheckoutPage() {
                       {item.color} · {item.size} · Qty {item.qty}
                     </p>
                   </div>
-                  <p className="text-sm font-semibold">${(item.price * item.qty).toFixed(2)}</p>
+                  <p className="text-sm font-semibold">{formatPrice(item.price * item.qty)}</p>
                 </div>
               ))}
             </div>
@@ -327,21 +329,21 @@ export default function CheckoutPage() {
             <div className="space-y-2 border-t border-[#D8C7B8] pt-4 text-sm">
               <div className="flex justify-between text-[#5C5355]">
                 <span>Subtotal</span>
-                <span>${cartSubtotal.toFixed(2)}</span>
+                <span>{formatPrice(cartSubtotal)}</span>
               </div>
               {discountAmount > 0 && (
                 <div className="flex justify-between text-[#6B1D2F]">
                   <span>Discount</span>
-                  <span>-${discountAmount.toFixed(2)}</span>
+                  <span>-{formatPrice(discountAmount)}</span>
                 </div>
               )}
               <div className="flex justify-between text-[#5C5355]">
                 <span>Shipping</span>
-                <span>{shippingCost === 0 ? 'Complimentary' : `$${shippingCost.toFixed(2)}`}</span>
+                <span>{shippingCost === 0 ? 'Complimentary' : formatPrice(shippingCost)}</span>
               </div>
               <div className="flex justify-between border-t border-[#D8C7B8] pt-3 text-lg font-semibold">
-                <span>Total</span>
-                <span>${cartTotal.toFixed(2)}</span>
+                <span>Total (incl. GST)</span>
+                <span>{formatPrice(cartTotal)}</span>
               </div>
             </div>
 
@@ -349,7 +351,7 @@ export default function CheckoutPage() {
               type="submit"
               className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#6B1D2F] text-xs font-semibold uppercase tracking-widest text-[#FBF9F6] shadow-lg hover:bg-[#4F1321] transition-colors cursor-pointer"
             >
-              <Lock className="h-3.5 w-3.5" /> Complete Order — ${cartTotal.toFixed(2)}
+              <Lock className="h-3.5 w-3.5" /> Complete Order — {formatPrice(cartTotal)}
             </button>
           </div>
         </div>

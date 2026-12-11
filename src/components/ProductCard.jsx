@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Heart, Eye, ShoppingBag, Star } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { formatPrice } from '../utils/currency';
 
 export default function ProductCard({ product, index = 0 }) {
   const { addToCart, toggleWishlist, isWishlisted, setQuickViewProduct } = useStore();
@@ -117,7 +118,7 @@ export default function ProductCard({ product, index = 0 }) {
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#161213] py-2 text-xs font-medium tracking-wide text-[#FBF9F6] transition-colors hover:bg-[#6B1D2F] cursor-pointer"
             >
               <ShoppingBag className="h-3.5 w-3.5" />
-              Add to Bag — ${product.price}
+              Add to Bag — {formatPrice(product.price)}
             </button>
           </div>
         </div>
@@ -137,11 +138,11 @@ export default function ProductCard({ product, index = 0 }) {
         <div className="flex items-center justify-between">
           <div className="flex items-baseline gap-2">
             <span className="text-sm font-semibold text-[#161213]">
-              ${product.price.toFixed(2)}
+              {formatPrice(product.price)}
             </span>
             {product.originalPrice > product.price && (
               <span className="text-xs text-[#8C7F82] line-through">
-                ${product.originalPrice.toFixed(2)}
+                {formatPrice(product.originalPrice)}
               </span>
             )}
           </div>

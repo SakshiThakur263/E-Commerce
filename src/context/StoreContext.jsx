@@ -9,13 +9,13 @@ import {
 const StoreContext = createContext(null);
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'leora_products_v1',
-  CART: 'leora_cart_v1',
-  WISHLIST: 'leora_wishlist_v1',
-  ORDERS: 'leora_orders_v1',
-  CUSTOMERS: 'leora_customers_v1',
-  COUPONS: 'leora_coupons_v1',
-  USER: 'leora_user_v1',
+  PRODUCTS: 'leora_products_v2',
+  CART: 'leora_cart_v2',
+  WISHLIST: 'leora_wishlist_v2',
+  ORDERS: 'leora_orders_v2',
+  CUSTOMERS: 'leora_customers_v2',
+  COUPONS: 'leora_coupons_v2',
+  USER: 'leora_user_v2',
 };
 
 function readStorage(key, fallback) {
@@ -37,7 +37,7 @@ export function StoreProvider({ children }) {
         key: 'p-01-M-Champagne Blush',
         productId: 'p-01',
         name: 'Velvet Touch 20D Sheer Tights',
-        price: 34,
+        price: 1299,
         image: '/images/prod-sheer-tights.jpg',
         size: 'M',
         color: 'Champagne Blush',
@@ -60,8 +60,8 @@ export function StoreProvider({ children }) {
   const [user, setUser] = useState(() =>
     readStorage(STORAGE_KEYS.USER, {
       isAuthenticated: false,
-      name: 'Camille Laurent',
-      email: 'camille.laurent@ateliermail.fr',
+      name: 'Ananya Sharma',
+      email: 'ananya.sharma@ateliermail.in',
       role: 'customer',
     })
   );
@@ -180,7 +180,7 @@ export function StoreProvider({ children }) {
     if (cartSubtotal < found.minOrder) {
       return {
         ok: false,
-        message: `Minimum order of $${found.minOrder} required for ${found.code}.`,
+        message: `Minimum order of ₹${found.minOrder.toLocaleString('en-IN')} required for ${found.code}.`,
       };
     }
     setAppliedCoupon(found);
@@ -191,7 +191,7 @@ export function StoreProvider({ children }) {
   const removeCoupon = () => setAppliedCoupon(null);
 
   // Totals
-  const FREE_SHIPPING_THRESHOLD = 75;
+  const FREE_SHIPPING_THRESHOLD = 1499;
   const cartCount = useMemo(
     () => cart.reduce((sum, item) => sum + item.qty, 0),
     [cart]
@@ -202,16 +202,16 @@ export function StoreProvider({ children }) {
   );
   const discountAmount = useMemo(() => {
     if (!appliedCoupon || cartSubtotal < appliedCoupon.minOrder) return 0;
-    return Number(((cartSubtotal * appliedCoupon.discountPercent) / 100).toFixed(2));
+    return Math.round((cartSubtotal * appliedCoupon.discountPercent) / 100);
   }, [appliedCoupon, cartSubtotal]);
 
   const shippingCost = useMemo(() => {
     if (cart.length === 0) return 0;
-    return cartSubtotal - discountAmount >= FREE_SHIPPING_THRESHOLD ? 0 : 9;
+    return cartSubtotal - discountAmount >= FREE_SHIPPING_THRESHOLD ? 0 : 99;
   }, [cart.length, cartSubtotal, discountAmount]);
 
   const cartTotal = useMemo(
-    () => Math.max(0, Number((cartSubtotal - discountAmount + shippingCost).toFixed(2))),
+    () => Math.max(0, Math.round(cartSubtotal - discountAmount + shippingCost)),
     [cartSubtotal, discountAmount, shippingCost]
   );
 

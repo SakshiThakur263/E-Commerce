@@ -5,6 +5,7 @@ import { SlidersHorizontal, Search, X, Sparkles } from 'lucide-react';
 import { CATEGORIES } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
+import { formatPrice } from '../utils/currency';
 
 const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'S/M', 'M/L', 'XS/S', 'XL/XXL'];
 const COLOR_FILTERS = [
@@ -26,7 +27,7 @@ export default function ShopPage() {
   const [selectedCategory, setSelectedCategory] = useState(initialCat);
   const [collectionTab, setCollectionTab] = useState(initialFilter);
   const [searchQuery, setSearchQuery] = useState(initialQuery);
-  const [maxPrice, setMaxPrice] = useState(160);
+  const [maxPrice, setMaxPrice] = useState(6000);
   const [selectedSizes, setSelectedSizes] = useState([]);
   const [selectedColors, setSelectedColors] = useState([]);
   const [sortBy, setSortBy] = useState('popular');
@@ -54,7 +55,7 @@ export default function ShopPage() {
     setSelectedCategory('All');
     setCollectionTab('all');
     setSearchQuery('');
-    setMaxPrice(160);
+    setMaxPrice(6000);
     setSelectedSizes([]);
     setSelectedColors([]);
     setSortBy('popular');
@@ -161,20 +162,20 @@ export default function ShopPage() {
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#161213]">
             Max Price
           </h3>
-          <span className="text-sm font-semibold text-[#6B1D2F]">${maxPrice}</span>
+          <span className="text-sm font-semibold text-[#6B1D2F]">{formatPrice(maxPrice)}</span>
         </div>
         <input
           type="range"
-          min={20}
-          max={160}
-          step={5}
+          min={500}
+          max={6000}
+          step={100}
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           className="w-full accent-[#6B1D2F] cursor-pointer"
         />
         <div className="flex justify-between text-[11px] text-[#8C7F82] mt-1">
-          <span>$20</span>
-          <span>$160+</span>
+          <span>₹500</span>
+          <span>₹6,000+</span>
         </div>
       </div>
 

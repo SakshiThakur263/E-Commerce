@@ -170,7 +170,7 @@ export default function Footer() {
             </Link>
           </div>
           <div className="flex items-center gap-2">
-            {['VISA', 'MASTERCARD', 'AMEX', 'APPLE PAY', 'PAYPAL'].map((method) => (
+            {['UPI', 'RUPAY', 'VISA', 'MASTERCARD', 'NETBANKING', 'COD'].map((method) => (
               <span
                 key={method}
                 className="rounded border border-white/15 bg-white/5 px-2 py-1 text-[10px] font-semibold tracking-wider text-[#E8DDD2]"

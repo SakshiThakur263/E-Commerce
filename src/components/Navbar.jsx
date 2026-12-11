@@ -14,7 +14,7 @@ import {
 import { useStore } from '../context/StoreContext';
 
 const ANNOUNCEMENTS = [
-  'Complimentary Express Shipping on orders over $75 · Free 30-Day Returns',
+  'Complimentary Express Shipping across India on orders over ₹1,499 · Easy 30-Day Returns',
   'Winter Atelier Event · Enjoy 15% Off Sitewide with code LEORA15',
   'New Parisian Couture Collection · Ultra-Sheer 15D & Thermal Fleece Tights',
 ];
@@ -278,7 +278,7 @@ export default function Navbar() {
 
               <div className="rounded-2xl bg-[#F4EDE5] p-4 text-xs text-[#5C5355]">
                 <p className="font-semibold text-[#161213]">Complimentary Shipping</p>
-                <p className="mt-1">On all orders above $75. Free 30-day returns.</p>
+                <p className="mt-1">On all orders above ₹1,499 across India. Free 30-day returns.</p>
               </div>
             </motion.aside>
           </motion.div>

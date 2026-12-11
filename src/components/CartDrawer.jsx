@@ -12,6 +12,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { formatPrice } from '../utils/currency';
 
 export default function CartDrawer() {
   const {
@@ -84,7 +85,7 @@ export default function CartDrawer() {
                 <Truck className="h-4 w-4 text-[#6B1D2F]" />
                 {remainingForFreeShipping > 0 ? (
                   <span>
-                    Add <strong>${remainingForFreeShipping.toFixed(2)}</strong> more for{' '}
+                    Add <strong>{formatPrice(remainingForFreeShipping)}</strong> more for{' '}
                     <span className="text-[#6B1D2F] font-semibold">Complimentary Express Shipping</span>
                   </span>
                 ) : (
@@ -186,7 +187,7 @@ export default function CartDrawer() {
                             </button>
                           </div>
                           <span className="text-sm font-semibold">
-                            ${(item.price * item.qty).toFixed(2)}
+                            {formatPrice(item.price * item.qty)}
                           </span>
                         </div>
                       </div>
@@ -247,21 +248,21 @@ export default function CartDrawer() {
                 <div className="space-y-1.5 text-sm">
                   <div className="flex justify-between text-[#5C5355]">
                     <span>Subtotal</span>
-                    <span>${cartSubtotal.toFixed(2)}</span>
+                    <span>{formatPrice(cartSubtotal)}</span>
                   </div>
                   {discountAmount > 0 && (
                     <div className="flex justify-between text-[#6B1D2F]">
                       <span>Privilege Discount</span>
-                      <span>-${discountAmount.toFixed(2)}</span>
+                      <span>-{formatPrice(discountAmount)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-[#5C5355]">
                     <span>Shipping</span>
-                    <span>{shippingCost === 0 ? 'Complimentary' : `$${shippingCost.toFixed(2)}`}</span>
+                    <span>{shippingCost === 0 ? 'Complimentary' : formatPrice(shippingCost)}</span>
                   </div>
                   <div className="flex justify-between border-t border-[#E8DDD2] pt-2 text-base font-semibold text-[#161213]">
                     <span>Estimated Total</span>
-                    <span>${cartTotal.toFixed(2)}</span>
+                    <span>{formatPrice(cartTotal)}</span>
                   </div>
                 </div>
 

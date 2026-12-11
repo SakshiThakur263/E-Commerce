@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Star, Heart, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { formatPrice } from '../utils/currency';
 
 export default function QuickViewModal() {
   const {
@@ -74,11 +75,11 @@ export default function QuickViewModal() {
 
               <div className="mt-2 flex items-center gap-3">
                 <span className="text-xl font-semibold text-[#161213]">
-                  ${quickViewProduct.price.toFixed(2)}
+                  {formatPrice(quickViewProduct.price)}
                 </span>
                 {quickViewProduct.originalPrice > quickViewProduct.price && (
                   <span className="text-sm text-[#8C7F82] line-through">
-                    ${quickViewProduct.originalPrice.toFixed(2)}
+                    {formatPrice(quickViewProduct.originalPrice)}
                   </span>
                 )}
                 <div className="ml-auto flex items-center gap-1 text-xs">

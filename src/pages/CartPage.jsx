@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { formatPrice } from '../utils/currency';
 
 export default function CartPage() {
   const {
@@ -101,7 +102,7 @@ export default function CartPage() {
                         Shade: <span className="font-medium text-[#161213]">{item.color}</span> · Size:{' '}
                         <span className="font-medium text-[#161213]">{item.size}</span>
                       </p>
-                      <p className="mt-1 text-xs text-[#8C7F82]">${item.price.toFixed(2)} each</p>
+                      <p className="mt-1 text-xs text-[#8C7F82]">{formatPrice(item.price)} each</p>
                     </div>
                     <button
                       type="button"
@@ -131,7 +132,7 @@ export default function CartPage() {
                       </button>
                     </div>
                     <p className="text-lg font-semibold text-[#161213]">
-                      ${(item.price * item.qty).toFixed(2)}
+                      {formatPrice(item.price * item.qty)}
                     </p>
                   </div>
                 </div>
@@ -196,28 +197,28 @@ export default function CartPage() {
               <div className="space-y-2.5 border-t border-[#D8C7B8] pt-4 text-sm">
                 <div className="flex justify-between text-[#5C5355]">
                   <span>Subtotal</span>
-                  <span>${cartSubtotal.toFixed(2)}</span>
+                  <span>{formatPrice(cartSubtotal)}</span>
                 </div>
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-[#6B1D2F]">
                     <span>Discount</span>
-                    <span>-${discountAmount.toFixed(2)}</span>
+                    <span>-{formatPrice(discountAmount)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-[#5C5355]">
                   <span>Express Shipping</span>
                   <span>
-                    {shippingCost === 0 ? 'Complimentary' : `$${shippingCost.toFixed(2)}`}
+                    {shippingCost === 0 ? 'Complimentary' : formatPrice(shippingCost)}
                   </span>
                 </div>
                 {shippingCost > 0 && (
                   <p className="text-[11px] text-[#6B1D2F]">
-                    Add ${(FREE_SHIPPING_THRESHOLD - cartSubtotal).toFixed(2)} more for free shipping.
+                    Add {formatPrice(FREE_SHIPPING_THRESHOLD - cartSubtotal)} more for free shipping.
                   </p>
                 )}
                 <div className="flex justify-between border-t border-[#D8C7B8] pt-3 text-lg font-semibold text-[#161213]">
                   <span>Total</span>
-                  <span>${cartTotal.toFixed(2)}</span>
+                  <span>{formatPrice(cartTotal)}</span>
                 </div>
               </div>
 

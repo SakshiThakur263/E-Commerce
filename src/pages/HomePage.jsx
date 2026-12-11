@@ -44,7 +44,7 @@ const WHY_CHOOSE_US = [
   {
     icon: Truck,
     title: 'Fast Delivery',
-    desc: 'Complimentary express courier delivery on all orders above $75.',
+    desc: 'Complimentary express courier delivery across India on all orders above ₹1,499.',
   },
   {
     icon: RotateCcw,
@@ -227,7 +227,7 @@ export default function HomePage() {
       <section className="border-b border-[#E8DDD2] bg-[#FBF9F6]">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
-            { icon: Truck, title: 'Free Shipping', sub: 'On orders over $75' },
+            { icon: Truck, title: 'Free Shipping', sub: 'On orders over ₹1,499' },
             { icon: RotateCcw, title: 'Easy Returns', sub: 'Within 30 days' },
             { icon: Gem, title: 'Italian Craftsmanship', sub: 'Run-resistant luxury yarns' },
             { icon: ShieldCheck, title: 'Secure Payments', sub: '100% protected checkout' },

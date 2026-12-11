@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  DollarSign,
+  IndianRupee,
   ShoppingBag,
   Users,
   Package,
@@ -15,13 +15,14 @@ import {
 } from 'lucide-react';
 import { CATEGORIES } from '../data/products';
 import { useStore } from '../context/StoreContext';
+import { formatPrice } from '../utils/currency';
 
 const EMPTY_FORM = {
   name: '',
   category: 'Tights',
   collection: 'Signature Sheer',
-  price: 38,
-  originalPrice: 46,
+  price: 1399,
+  originalPrice: 1699,
   denier: '20 Denier Matte Sheer',
   stock: 40,
   sku: 'LEO-NEW-01',
@@ -53,7 +54,7 @@ export default function AdminDashboardPage() {
   const [newCoupon, setNewCoupon] = useState({
     code: '',
     discountPercent: 15,
-    minOrder: 50,
+    minOrder: 1500,
     description: '',
   });
 
@@ -137,7 +138,7 @@ export default function AdminDashboardPage() {
       discountPercent: Number(newCoupon.discountPercent),
       minOrder: Number(newCoupon.minOrder),
     });
-    setNewCoupon({ code: '', discountPercent: 15, minOrder: 50, description: '' });
+    setNewCoupon({ code: '', discountPercent: 15, minOrder: 1500, description: '' });
   };
 
   return (
@@ -170,9 +171,9 @@ export default function AdminDashboardPage() {
         {[
           {
             label: 'Total Sales',
-            value: `$${totalSales.toFixed(2)}`,
+            value: formatPrice(totalSales),
             delta: '+18.4% vs last month',
-            icon: DollarSign,
+            icon: IndianRupee,
           },
           {
             label: 'Total Orders',
@@ -271,7 +272,7 @@ export default function AdminDashboardPage() {
                     </td>
                     <td className="px-4 py-4 text-xs text-[#5C5355]">{p.category}</td>
                     <td className="px-4 py-4 text-xs font-mono text-[#8C7F82]">{p.sku}</td>
-                    <td className="px-4 py-4 font-semibold">${p.price.toFixed(2)}</td>
+                    <td className="px-4 py-4 font-semibold">{formatPrice(p.price)}</td>
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-2">
                         <input
@@ -349,7 +350,7 @@ export default function AdminDashboardPage() {
                       {ord.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}
                     </td>
                     <td className="px-4 py-4 font-semibold text-[#6B1D2F]">
-                      ${ord.total.toFixed(2)}
+                      {formatPrice(ord.total)}
                     </td>
                     <td className="px-6 py-4">
                       <select
@@ -395,7 +396,7 @@ export default function AdminDashboardPage() {
                     </td>
                     <td className="px-4 py-4 text-xs text-[#5C5355]">{c.city}</td>
                     <td className="px-4 py-4 font-medium">{c.ordersCount}</td>
-                    <td className="px-4 py-4 font-semibold">${c.totalSpent.toFixed(2)}</td>
+                    <td className="px-4 py-4 font-semibold">{formatPrice(c.totalSpent)}</td>
                     <td className="px-6 py-4">
                       <span className="rounded-full bg-[#F5DADF] px-3 py-1 text-xs font-semibold text-[#6B1D2F]">
                         {c.tier}
@@ -445,7 +446,7 @@ export default function AdminDashboardPage() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-[#5C5355] mb-1">
-                  Min Order ($)
+                  Min Order (₹)
                 </label>
                 <input
                   required
@@ -493,7 +494,7 @@ export default function AdminDashboardPage() {
                       </span>
                     </p>
                     <p className="text-xs text-[#5C5355]">
-                      {c.description} · Min order ${c.minOrder}
+                      {c.description} · Min order {formatPrice(c.minOrder)}
                     </p>
                   </div>
                 </div>
@@ -594,7 +595,7 @@ export default function AdminDashboardPage() {
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#5C5355] mb-1">Price ($)</label>
+                  <label className="block text-xs font-medium text-[#5C5355] mb-1">Price (₹)</label>
                   <input
                     required
                     type="number"
@@ -605,7 +606,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#5C5355] mb-1">
-                    Original ($)
+                    Original (₹)
                   </label>
                   <input
                     type="number"

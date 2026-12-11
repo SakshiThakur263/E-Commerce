@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
+import { formatPrice } from '../utils/currency';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
@@ -66,16 +67,16 @@ export default function ProductDetailPage() {
   const checkPincode = (e) => {
     e.preventDefault();
     const cleaned = pincode.trim();
-    if (cleaned.length < 4) {
+    if (!/^\d{6}$/.test(cleaned)) {
       setDeliveryResult({
         ok: false,
-        text: 'Please enter a valid ZIP / Postal / Pincode (at least 4 characters).',
+        text: 'Please enter a valid 6-digit Indian PIN code (e.g. 400001 or 110001).',
       });
       return;
     }
     setDeliveryResult({
       ok: true,
-      text: `Express courier available to ${cleaned} — Estimated delivery in 2–4 business days.`,
+      text: `Express courier & COD available to PIN ${cleaned} — Estimated delivery in 2–4 business days.`,
     });
   };
 
@@ -180,11 +181,11 @@ export default function ProductDetailPage() {
             <div className="mt-3 flex flex-wrap items-center gap-4">
               <div className="flex items-baseline gap-2.5">
                 <span className="text-2xl font-semibold text-[#161213]">
-                  ${product.price.toFixed(2)}
+                  {formatPrice(product.price)}
                 </span>
                 {product.originalPrice > product.price && (
                   <span className="text-base text-[#8C7F82] line-through">
-                    ${product.originalPrice.toFixed(2)}
+                    {formatPrice(product.originalPrice)}
                   </span>
                 )}
               </div>
@@ -321,9 +322,10 @@ export default function ProductDetailPage() {
             <form onSubmit={checkPincode} className="mt-2.5 flex gap-2">
               <input
                 type="text"
+                maxLength={6}
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value)}
-                placeholder="Enter ZIP / Postal / Pincode (e.g. 10013 or 75001)"
+                placeholder="Enter 6-digit PIN code (e.g. 400001 or 110001)"
                 className="h-10 flex-1 rounded-xl border border-[#D8C7B8] bg-white px-3.5 text-xs focus:border-[#6B1D2F] focus:outline-none"
               />
               <button
@@ -382,7 +384,7 @@ export default function ProductDetailPage() {
           <div className="grid grid-cols-2 gap-3 pt-2 text-xs text-[#5C5355]">
             <div className="flex items-center gap-2 rounded-xl bg-[#F4EDE5]/60 p-3">
               <Truck className="h-4 w-4 text-[#6B1D2F]" />
-              <span>Free Shipping $75+</span>
+              <span>Free Shipping ₹1,499+</span>
             </div>
             <div className="flex items-center gap-2 rounded-xl bg-[#F4EDE5]/60 p-3">
               <ShieldCheck className="h-4 w-4 text-[#6B1D2F]" />
@@ -547,16 +549,16 @@ export default function ProductDetailPage() {
                       <th className="py-2.5">Size</th>
                       <th className="py-2.5">Height</th>
                       <th className="py-2.5">Weight</th>
-                      <th className="py-2.5">US Dress</th>
+                      <th className="py-2.5">India / UK Size</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E8DDD2]/60 text-[#161213]">
                     {[
-                      ['XS', '4\'11" – 5\'3"', '95 – 115 lbs', '0 – 2'],
-                      ['S', '5\'1" – 5\'6"', '110 – 132 lbs', '4 – 6'],
-                      ['M', '5\'4" – 5\'9"', '130 – 158 lbs', '8 – 10'],
-                      ['L', '5\'6" – 5\'11"', '155 – 185 lbs', '12 – 14'],
-                      ['XL', '5\'7" – 6\'1"', '180 – 220 lbs', '16 – 18'],
+                      ['XS', '4\'11" – 5\'3"', '43 – 52 kg', 'UK 6 / XS'],
+                      ['S', '5\'1" – 5\'6"', '50 – 60 kg', 'UK 8–10 / S'],
+                      ['M', '5\'4" – 5\'9"', '59 – 72 kg', 'UK 12–14 / M'],
+                      ['L', '5\'6" – 5\'11"', '70 – 84 kg', 'UK 16 / L'],
+                      ['XL', '5\'7" – 6\'1"', '82 – 100 kg', 'UK 18–20 / XL'],
                     ].map(([sz, ht, wt, us]) => (
                       <tr key={sz}>
                         <td className="py-2.5 font-semibold">{sz}</td>
