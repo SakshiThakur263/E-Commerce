@@ -42,7 +42,7 @@ export default function ContactPage() {
             {
               icon: Mail,
               title: 'Concierge Email',
-              detail: 'concierge@leorahosiery.in',
+              detail: 'concierge@arihanthosiery.in',
               sub: 'Replies within 4–12 business hours',
             },
             {
@@ -90,7 +90,7 @@ export default function ContactPage() {
                 </div>
                 <h2 className="font-display text-3xl font-semibold">Thank You</h2>
                 <p className="text-sm text-[#5C5355] max-w-md mx-auto">
-                  Your note has reached our LÉORA Client Care team. We look forward to assisting you
+                  Your note has reached our Arihant Hosiery Client Care team. We look forward to assisting you
                   shortly.
                 </p>
                 <button

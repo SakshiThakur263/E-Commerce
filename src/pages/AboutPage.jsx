@@ -17,14 +17,14 @@ export default function AboutPage() {
             <Sparkles className="h-3.5 w-3.5" /> Our Maison Story
           </p>
           <h1 className="font-display text-4xl sm:text-6xl font-semibold text-[#161213] leading-[1.08]">
-            Born in Paris. <br />
-            <span className="italic font-normal text-[#6B1D2F]">Knitted in Italy.</span>
+            Crafted for India. <br />
+            <span className="italic font-normal text-[#6B1D2F]">Styled with Grace.</span>
           </h1>
           <p className="text-sm sm:text-base text-[#5C5355] leading-relaxed">
-            LÉORA began with a simple frustration: why were delicate sheer tights always tearing
-            after one wear, pinching at the waist, or losing their matte elegance? We partnered
-            with third-generation family mills in Lombardy and lace ateliers in Lyon to reimagine
-            women&apos;s hosiery from the yarn up.
+            Arihant Hosiery began with a simple promise: women&apos;s hosiery, innerwear, and
+            nightwear should never make you choose between delicate elegance and all-day comfort.
+            From ultra-sheer tights and satin nightdresses to Touch Feel™ invisible essentials,
+            every piece is thoughtfully designed for modern Indian wardrobes.
           </p>
           <p className="text-sm sm:text-base text-[#5C5355] leading-relaxed">
             Every pair combines recycled high-tenacity Italian polyamide, plush roll-free
@@ -41,12 +41,12 @@ export default function AboutPage() {
         <div className="lg:col-span-6 grid grid-cols-2 gap-4">
           <img
             src="/images/cat-stockings.jpg"
-            alt="LÉORA Parisian Atelier"
+            alt="Arihant Hosiery Atelier"
             className="rounded-3xl aspect-[3/4] object-cover shadow-lg"
           />
           <img
             src="/images/cat-nightwear.jpg"
-            alt="LÉORA Mulberry Silk"
+            alt="Arihant Hosiery Silk Nightwear"
             className="mt-8 rounded-3xl aspect-[3/4] object-cover shadow-lg"
           />
         </div>

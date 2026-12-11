@@ -12,11 +12,12 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import BrandLogo from './BrandLogo';
 
 const ANNOUNCEMENTS = [
   'Complimentary Express Shipping across India on orders over ₹1,499 · Easy 30-Day Returns',
-  'Winter Atelier Event · Enjoy 15% Off Sitewide with code LEORA15',
-  'New Parisian Couture Collection · Ultra-Sheer 15D & Thermal Fleece Tights',
+  'Arihant Hosiery Festive Offer · Enjoy 15% Off Sitewide with code ARIHANT15',
+  'New Couture Collection · Ultra-Sheer 15D, Satin Nightwear & Touch Feel™ Innerwear',
 ];
 
 const NAV_LINKS = [
@@ -55,7 +56,7 @@ export default function Navbar() {
     setMobileMenuOpen(false);
   }, [location.pathname, location.search]);
 
-  const useTransparentHeroHeader = isHome && !scrolled;
+  const useTransparentHeroHeader = false;
 
   return (
     <header className="sticky top-0 z-50 w-full">
@@ -96,17 +97,8 @@ export default function Navbar() {
           </button>
 
           {/* Brand Logo */}
-          <Link to="/" className="flex flex-col items-start group">
-            <span className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.16em] leading-none">
-              LÉORA
-            </span>
-            <span
-              className={`text-[9px] uppercase tracking-[0.28em] mt-0.5 transition-colors ${
-                useTransparentHeroHeader ? 'text-[#F5DADF]' : 'text-[#6B1D2F]'
-              }`}
-            >
-              Paris · Hosiery Atelier
-            </span>
+          <Link to="/" className="flex items-center group">
+            <BrandLogo variant="dark" compact />
           </Link>
 
           {/* Desktop Links */}
@@ -227,14 +219,7 @@ export default function Navbar() {
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[#E8DDD2] pb-4">
-                  <div>
-                    <p className="font-display text-2xl font-semibold tracking-[0.16em]">
-                      LÉORA
-                    </p>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-[#6B1D2F]">
-                      Paris · Hosiery Atelier
-                    </p>
-                  </div>
+                  <BrandLogo variant="dark" compact />
                   <button
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}

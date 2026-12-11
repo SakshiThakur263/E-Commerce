@@ -155,7 +155,7 @@ export default function ProductDetailPage() {
                 transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
                 transform: zoomPos.active ? 'scale(1.65)' : 'scale(1)',
               }}
-              className="h-full w-full object-cover transition-transform duration-200 ease-out"
+              className="h-full w-full object-cover object-top transition-transform duration-200 ease-out"
             />
             {product.discountPercent > 0 && (
               <span className="absolute left-4 top-4 rounded-full bg-[#6B1D2F] px-3.5 py-1 text-xs font-semibold text-[#FBF9F6]">
@@ -529,7 +529,7 @@ export default function ProductDetailPage() {
               className="w-full max-w-lg rounded-3xl bg-[#FBF9F6] p-6 sm:p-8 shadow-2xl border border-[#E8DDD2]"
             >
               <div className="flex items-center justify-between border-b border-[#E8DDD2] pb-3">
-                <h3 className="font-display text-2xl font-semibold">LÉORA Size &amp; Fit Guide</h3>
+                <h3 className="font-display text-2xl font-semibold">Arihant Hosiery Size &amp; Fit Guide</h3>
                 <button
                   type="button"
                   onClick={() => setSizeGuideOpen(false)}

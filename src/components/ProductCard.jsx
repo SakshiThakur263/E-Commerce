@@ -32,7 +32,7 @@ export default function ProductCard({ product, index = 0 }) {
             src={hovered && secondaryImage ? secondaryImage : primaryImage}
             alt={product.name}
             loading="lazy"
-            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
           />
         </Link>
 

@@ -26,7 +26,7 @@ export default function AccountPage() {
       >
         <div className="rounded-3xl bg-white p-8 border border-[#E8DDD2] shadow-lg">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6B1D2F] text-center">
-            LÉORA Client Club
+            Arihant Hosiery Client Club
           </p>
           <h1 className="mt-1 font-display text-3xl font-semibold text-center text-[#161213]">
             {mode === 'login' ? 'Welcome Back' : 'Create Your Account'}
@@ -98,7 +98,7 @@ export default function AccountPage() {
             <button
               type="button"
               onClick={() =>
-                login({ email: 'admin@leorahosiery.com', name: 'Atelier Director', role: 'admin' })
+                login({ email: 'admin@arihanthosiery.in', name: 'Arihant Store Director', role: 'admin' })
               }
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B1D2F] hover:underline cursor-pointer"
             >
@@ -162,7 +162,7 @@ export default function AccountPage() {
         </Link>
         <div className="rounded-2xl bg-white p-6 border border-[#E8DDD2]">
           <Sparkles className="h-5 w-5 text-[#6B1D2F]" />
-          <p className="mt-3 text-2xl font-semibold">LEORA15</p>
+          <p className="mt-3 text-2xl font-semibold">ARIHANT15</p>
           <p className="text-xs text-[#5C5355]">Active VIP Member Code (15% Off)</p>
         </div>
       </div>

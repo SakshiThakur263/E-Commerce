@@ -9,13 +9,13 @@ import {
 const StoreContext = createContext(null);
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'leora_products_v3',
-  CART: 'leora_cart_v3',
-  WISHLIST: 'leora_wishlist_v3',
-  ORDERS: 'leora_orders_v3',
-  CUSTOMERS: 'leora_customers_v3',
-  COUPONS: 'leora_coupons_v3',
-  USER: 'leora_user_v3',
+  PRODUCTS: 'arihant_products_v4',
+  CART: 'arihant_cart_v4',
+  WISHLIST: 'arihant_wishlist_v4',
+  ORDERS: 'arihant_orders_v4',
+  CUSTOMERS: 'arihant_customers_v4',
+  COUPONS: 'arihant_coupons_v4',
+  USER: 'arihant_user_v4',
 };
 
 function readStorage(key, fallback) {

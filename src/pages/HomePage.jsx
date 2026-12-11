@@ -99,7 +99,7 @@ export default function HomePage() {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const heroImageY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
+  const heroImageY = useTransform(scrollYProgress, [0, 1], ['0%', '6%']);
   const heroTextOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0.2]);
 
   const [bestSellerStart, setBestSellerStart] = useState(0);
@@ -122,7 +122,7 @@ export default function HomePage() {
     e.preventDefault();
     if (!newsletterEmail.trim()) return;
     setSubscribed(true);
-    showToast('Welcome to the Club! Code LEORA15 unlocked.');
+    showToast('Welcome to the Club! Code ARIHANT15 unlocked.');
     setNewsletterEmail('');
   };
 
@@ -137,28 +137,28 @@ export default function HomePage() {
       {/* C. HERO SECTION */}
       <section
         ref={heroRef}
-        className="relative -mt-16 sm:-mt-20 min-h-[90vh] sm:min-h-[94vh] flex items-center bg-[#1C1617] text-[#FBF9F6] overflow-hidden"
+        className="relative min-h-[78vh] lg:min-h-[calc(100vh-116px)] flex items-center bg-[#1C1617] text-[#FBF9F6] overflow-hidden"
       >
         <motion.div style={{ y: heroImageY }} className="absolute inset-0">
           <img
             src="/images/hero-banner.jpg"
-            alt="LÉORA Luxury Women's Hosiery Campaign"
-            className="h-full w-full object-cover object-center sm:object-right scale-105"
+            alt="Arihant Hosiery Luxury Women's Hosiery Campaign"
+            className="h-full w-full object-cover object-[76%_top] sm:object-[right_top]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#161213]/85 via-[#161213]/45 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#161213]/60 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#161213]/85 via-[#161213]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#161213]/55 via-transparent to-transparent" />
         </motion.div>
 
         {/* Floating Decorative Elements */}
         <motion.div
-          animate={{ y: [0, -14, 0] }}
+          animate={{ y: [0, -10, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="hidden lg:flex absolute right-10 top-36 flex-col items-end text-right pointer-events-none"
+          className="hidden lg:flex absolute right-8 bottom-10 flex-col items-end text-right pointer-events-none"
         >
           <span className="text-[11px] uppercase tracking-[0.3em] text-[#F5DADF]/90 font-medium">
             SHEER · SOFT · CONFIDENT
           </span>
-          <span className="mt-2 h-16 w-[1px] bg-gradient-to-b from-[#F5DADF]/70 to-transparent" />
+          <span className="mt-2 h-12 w-[1px] bg-gradient-to-b from-[#F5DADF]/70 to-transparent" />
         </motion.div>
 
         <motion.div
@@ -170,7 +170,7 @@ export default function HomePage() {
         {/* Hero Copy */}
         <motion.div
           style={{ opacity: heroTextOpacity }}
-          className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 pb-16"
+          className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20"
         >
           <div className="max-w-xl">
             <motion.p
@@ -465,7 +465,7 @@ export default function HomePage() {
               >
                 <img
                   src="/images/cat-stockings.jpg"
-                  alt="Parisian lace-top stockings by LÉORA"
+                  alt="Lace-top stockings by Arihant Hosiery"
                   className="h-full w-full object-cover"
                 />
               </motion.div>
@@ -488,7 +488,7 @@ export default function HomePage() {
             <div className="lg:col-span-6 space-y-6">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6B1D2F]">
-                  The LÉORA Standard
+                  The Arihant Hosiery Standard
                 </p>
                 <h2 className="mt-1 font-display text-3xl sm:text-4xl font-semibold text-[#161213]">
                   Why Women Choose Us
@@ -622,7 +622,7 @@ export default function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6B1D2F]">
-              <Instagram className="h-3.5 w-3.5" /> @leorahosiery
+              <Instagram className="h-3.5 w-3.5" /> @arihanthosiery
             </p>
             <h2 className="mt-1 font-display text-3xl sm:text-4xl font-semibold text-[#161213]">
               Styled by You
@@ -678,7 +678,7 @@ export default function HomePage() {
               Enjoy 15% Off Your First Order
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#5C5355]">
-              Join the LÉORA Club for early access to limited French lace drops, seasonal lookbooks,
+              Join the Arihant Hosiery Club for early access to limited lace drops, seasonal lookbooks,
               and member-only privileges.
             </p>
 
@@ -689,7 +689,7 @@ export default function HomePage() {
                 className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#6B1D2F] px-6 py-3 text-sm font-medium text-[#FBF9F6]"
               >
                 <Check className="h-4 w-4 text-[#F5DADF]" />
-                You&apos;re on the list! Use code <strong className="tracking-wider">LEORA15</strong> at checkout.
+                You&apos;re on the list! Use code <strong className="tracking-wider">ARIHANT15</strong> at checkout.
               </motion.div>
             ) : (
               <form

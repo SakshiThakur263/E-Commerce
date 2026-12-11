@@ -64,7 +64,7 @@ export default function CheckoutPage() {
           Thank You, {placedOrder.customerName}
         </h1>
         <p className="mt-3 text-sm text-[#5C5355]">
-          Your LÉORA Atelier parcel is being lovingly prepared. Order reference{' '}
+          Your Arihant Hosiery parcel is being lovingly prepared. Order reference{' '}
           <strong className="text-[#161213]">{placedOrder.id}</strong> has been sent to{' '}
           <strong>{placedOrder.customerEmail}</strong>.
         </p>

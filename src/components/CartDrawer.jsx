@@ -208,7 +208,7 @@ export default function CartDrawer() {
                       type="text"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
-                      placeholder="Promo code (try LEORA15)"
+                      placeholder="Promo code (try ARIHANT15)"
                       className="h-10 w-full rounded-lg border border-[#D8C7B8] bg-[#FBF9F6] pl-9 pr-3 text-xs focus:border-[#6B1D2F] focus:outline-none"
                     />
                   </div>

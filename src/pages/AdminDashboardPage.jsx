@@ -151,7 +151,7 @@ export default function AdminDashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6B1D2F]">
-            LÉORA Atelier Control Center
+            Arihant Hosiery Control Center
           </p>
           <h1 className="mt-1 font-display text-4xl font-semibold text-[#161213]">
             Admin Dashboard
@@ -425,7 +425,7 @@ export default function AdminDashboardPage() {
                 type="text"
                 value={newCoupon.code}
                 onChange={(e) => setNewCoupon({ ...newCoupon, code: e.target.value.toUpperCase() })}
-                placeholder="PARIS25"
+                placeholder="FESTIVE25"
                 className="h-10 w-full rounded-xl border border-[#D8C7B8] bg-white px-3 text-sm uppercase"
               />
             </div>

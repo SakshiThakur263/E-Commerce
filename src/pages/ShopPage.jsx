@@ -253,7 +253,7 @@ export default function ShopPage() {
       {/* Page Hero Header */}
       <div className="rounded-3xl bg-gradient-to-r from-[#F4EDE5] via-[#F5DADF]/45 to-[#F4EDE5] p-8 sm:p-10 mb-10 border border-[#E8DDD2]">
         <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6B1D2F]">
-          <Sparkles className="h-3.5 w-3.5" /> LÉORA Atelier Boutique
+          <Sparkles className="h-3.5 w-3.5" /> Arihant Hosiery Boutique
         </p>
         <h1 className="mt-2 font-display text-4xl sm:text-5xl font-semibold text-[#161213]">
           {selectedCategory === 'All' ? 'All Hosiery & Intimates' : selectedCategory}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Instagram, Facebook, Youtube, Mail } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import BrandLogo from './BrandLogo';
 
 export default function Footer() {
   const { showToast } = useStore();
@@ -10,7 +11,7 @@ export default function Footer() {
   const handleSubscribe = (e) => {
     e.preventDefault();
     if (!email.trim()) return;
-    showToast('Welcome to LÉORA! Use code LEORA15 for 15% off.');
+    showToast('Welcome to Arihant Hosiery! Use code ARIHANT15 for 15% off.');
     setEmail('');
   };
 
@@ -20,24 +21,17 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
-            <div>
-              <h3 className="font-display text-3xl font-semibold tracking-[0.16em]">
-                LÉORA
-              </h3>
-              <p className="text-[10px] uppercase tracking-[0.26em] text-[#D9A7B2] mt-1">
-                Paris · Hosiery &amp; Intimates Atelier
-              </p>
-            </div>
+            <BrandLogo variant="light" />
             <p className="text-sm text-[#C8BFC1] leading-relaxed max-w-sm">
-              Empowering women through effortless comfort, Italian-knit craftsmanship, and
-              everyday elegance. Designed to feel like a second skin.
+              Arihant Hosiery empowers women through effortless comfort, fine-knit craftsmanship,
+              and everyday elegance. Designed to feel like a second skin.
             </p>
             <div className="flex items-center gap-3 pt-2">
               {[
                 { icon: Instagram, label: 'Instagram', href: '#instagram' },
                 { icon: Facebook, label: 'Facebook', href: '#facebook' },
                 { icon: Youtube, label: 'YouTube', href: '#youtube' },
-                { icon: Mail, label: 'Email', href: 'mailto:concierge@leorahosiery.com' },
+                { icon: Mail, label: 'Email', href: 'mailto:concierge@arihanthosiery.in' },
               ].map((social) => (
                 <a
                   key={social.label}
@@ -127,10 +121,10 @@ export default function Footer() {
           {/* Newsletter Column */}
           <div className="lg:col-span-4 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F5DADF]">
-              Join the LÉORA Club
+              Join the Arihant Hosiery Club
             </h4>
             <p className="text-sm text-[#C8BFC1]">
-              Receive 15% off your first order, early access to limited weaves, and Parisian styling notes.
+              Receive 15% off your first order, early access to new drops, and styling notes.
             </p>
             <form onSubmit={handleSubscribe} className="flex items-center gap-2 pt-1">
               <input
@@ -157,7 +151,7 @@ export default function Footer() {
 
         {/* Bottom Legal & Payment Badges */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#8C7F82] md:flex-row">
-          <p>© {new Date().getFullYear()} LÉORA Hosiery Atelier. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Arihant Hosiery. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/about" className="hover:text-white transition-colors">
               Privacy Policy

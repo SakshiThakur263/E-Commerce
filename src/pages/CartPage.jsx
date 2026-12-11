@@ -158,7 +158,7 @@ export default function CartPage() {
                       type="text"
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value)}
-                      placeholder="LEORA15 or BLUSH20"
+                      placeholder="ARIHANT15 or BLUSH20"
                       className="h-11 w-full rounded-xl border border-[#D8C7B8] bg-white pl-9 pr-3 text-xs focus:border-[#6B1D2F] focus:outline-none"
                     />
                   </div>

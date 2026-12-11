@@ -59,7 +59,7 @@ export default function QuickViewModal() {
             <img
               src={quickViewProduct.images?.[0]}
               alt={quickViewProduct.name}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-top"
             />
           </div>
 

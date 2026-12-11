@@ -775,6 +775,13 @@ export const TESTIMONIALS = [
 
 export const INITIAL_COUPONS = [
   {
+    code: 'ARIHANT15',
+    discountPercent: 15,
+    description: '15% off sitewide welcome privilege',
+    active: true,
+    minOrder: 1200,
+  },
+  {
     code: 'LEORA15',
     discountPercent: 15,
     description: '15% off sitewide welcome privilege',
