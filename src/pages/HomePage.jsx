@@ -107,7 +107,10 @@ export default function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  const newArrivals = products.filter((p) => p.isNew).slice(0, 4);
+  const newArrivals = [...products]
+    .filter((p) => p.isNew)
+    .sort((a, b) => (b.id > 'p-12' ? 1 : 0) - (a.id > 'p-12' ? 1 : 0))
+    .slice(0, 8);
   const bestSellers = products.filter((p) => p.isBestSeller);
 
   const visibleBestSellers = [];
